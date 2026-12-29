@@ -1,0 +1,31 @@
+# Original delivery from the teacher (large, local only)
+/dataset/
+
+# Data: data.csv and xml.zip are in git, the rest is not
+data/raw/xml/
+data/raw/*.json
+data/processed/*
+outputs/models/*
+train.csv
+test.csv
+*.rar
+# Keeps the empty folders in git
+!.gitkeep
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets, editors and system files
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
