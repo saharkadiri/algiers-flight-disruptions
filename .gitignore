@@ -9,6 +9,9 @@ data/processed/*
 # Contains full rows of data.csv
 outputs/tables/suspicious_rows.csv
 outputs/models/*
+# Project documents that stay private
+docs/project_plan.pdf
+docs/Project Description.docx
 train.csv
 test.csv
 *.rar

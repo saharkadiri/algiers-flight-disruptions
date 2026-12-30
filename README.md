@@ -69,7 +69,7 @@ The teacher's `train.csv` and `test.csv` are not used.
 | `data/raw` | Original data, never changed |
 | `data/external` | Holidays and weather |
 | `data/processed` | Cleaned data and features |
-| `docs` | Plan, decisions, data dictionary |
+| `docs` | Decisions and data dictionary (the project plan is not public: ask Alaa) |
 | `notebooks` | The seven notebooks |
 | `src` | Shared functions |
 | `outputs` | `figures`, `tables`, `models` |
@@ -82,7 +82,7 @@ The teacher's `train.csv` and `test.csv` are not used.
 | `01a_data_quality` | Alaa | Load and describe data.csv, quality checks, missing values |
 | `01b_xml_exploration` | Lydia | XML files, exploration of the traffic |
 | `02_data_preparation` | Alaa, Lydia, Amanda | Cleaning, labels, features, split |
-| `03_rules_and_groups` | Alaa | Association rules and route groups |
+| `03_rules_and_day_types` | Alaa, Lydia | Association rules (Alaa) and types of days (Lydia) |
 | `04_cancellation_model` | Amanda | Baselines, models, tuning, explanation |
 | `05_late_arrival_model` | Lydia | Baselines, models, tuning, errors |
 | `06_final_evaluation` | Amanda | Single test run, results by month |
@@ -91,12 +91,12 @@ The teacher's `train.csv` and `test.csv` are not used.
 
 | Branch | Owner | Notebooks |
 |---|---|---|
-| `alaa` | Alaa | `01a`, `03`, shared `02` |
-| `lydia` | Lydia | `01b`, `05`, shared `02` |
+| `alaa` | Alaa | `01a`, shared `02` and `03` |
+| `lydia` | Lydia | `01b`, `05`, shared `02` and `03` |
 | `amanda` | Amanda | `04`, `06`, shared `02` |
 | `main` | Everyone | Finished work only, never a direct commit |
 
-`02_data_preparation` has three owners: agree on who edits it before you open it.
+`02_data_preparation` and `03_rules_and_day_types` have several owners: agree on who edits them before you open them.
 
 ## Reproducibility
 

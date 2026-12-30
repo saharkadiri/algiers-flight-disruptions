@@ -1,6 +1,6 @@
 # Decisions
 
-Source: section 2 of [project_plan.pdf](project_plan.pdf). Everyone uses the same definitions.
+Source: section 2 of the project plan (not in this repository). Everyone uses the same definitions.
 Record every later change in the log at the end of this file.
 
 **Main rule:** a prediction is made at midnight before the flight day, using only what was known at that moment.
@@ -9,23 +9,20 @@ Record every later change in the log at the end of this file.
 
 | Topic | Decision |
 |---|---|
-| Main file | `csv/data.csv` (here `data/raw/csv/data.csv`), every column read as text. The teacher's `train.csv` and `test.csv` are not used. |
+| Main file | `data/raw/csv/data.csv`, every column read as text. The teacher's `train.csv` and `test.csv` are not used. |
 | Outcome | **Completed** = ONB, OFB, LAN. **Cancelled** = DX. **Unknown** = SCT, BST, GCL. DEL stays apart: it is a delay whose ending was never recorded. |
 | Unknown and DEL | Never predicted, and left out of both models. They are counted and explained in the data quality section. |
 | Late arrival | A completed arrival that lands **30 minutes or more** after its usual time, for flights usually landing before 22h. |
 | Usual time | Median time of the same flight on the same weekday, within 35 days, from at least 3 other flights. As a model input, use the previous 35 days only. |
-| Bad days | The 45 days with more than 30% SCT are left out of rates and models. |
+| Bad days | Days with more than 30% SCT, **calculated after cleaning** (45 expected; the raw file gives 44). They are left out of rates and models. |
 | Never a model input | Recorded operation time, status code, terminal, the return flight's status, `days_diff`. |
 | Main score | Average precision (area under the precision-recall curve). Accuracy is only shown for information. |
 
 ## The split by date (recommendations 7 and 8)
 
-**Status: open.** We are waiting for the teacher to say whether 2024 may be used (section 8, question 1).
-Until then, both versions stay valid and the dates must be a setting in the code, not fixed values.
+**Status: final.** The teacher allowed 2024 on 30 December 2026. In the code, the dates are a setting.
 
 All dates are inclusive. The counts are the plan's numbers, to be reproduced by our own code.
-
-### Version A: 2024 is allowed
 
 | Set | Dates | Cancellation: rows / cancelled | Late: rows / late |
 |---|---|---|---|
@@ -36,20 +33,15 @@ All dates are inclusive. The counts are the plan's numbers, to be reproduced by 
 October 2024 alone holds 449 of the 849 cancelled flights in the test period.
 Report the test scores by month as well as in total.
 
-### Version B: only 2021 to 2023
-
-| Set | Dates | Cancellation: rows / cancelled | Late: rows / late |
-|---|---|---|---|
-| Train | 29 Dec 2021 to 31 Dec 2022 | 49,379 / 1,003 | 22,854 / 4,362 |
-| Validation | 1 Jan to 28 Feb 2023 | 10,780 / 415 | 4,813 / 871 |
-| Test, used once | 1 Mar to 31 Dec 2023 | 11,662 / 330 | 4,929 / 1,028 |
-
 ### Test set
 
-The test set is used once, on 8 January 2027, and never before.
+The test set is used once, on 8 January 2027, and never before. Quality checks and cleaning may use the whole file
+(rule 6 of [AGENTS.md](../AGENTS.md)).
 
 ## Change log
 
 | Date | Change | Reason | Decided by |
 |---|---|---|---|
-| | | | |
+| 30 Dec 2026 | 2024 is allowed: one split only, the 2021 to 2023 version is removed | Answer to our question | Teacher |
+| 30 Dec 2026 | Bad days are calculated after cleaning: 45 instead of 44 | Two TEST rows hide 11 September 2024 (29.8% before, 30.04% after) | Alaa |
+| 30 Dec 2026 | Types of days replace route groups in notebook 03 | Route groups only separated domestic, Algerian and foreign flights | Team (project plan) |
