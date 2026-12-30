@@ -4,7 +4,7 @@ Data mining project on flights at Algiers airport (ALG), December 2021 to Decemb
 Team: Alaa, Lydia, Amanda. Dates: 30 December 2026 to 10 January 2027.
 
 We study when and where traffic is heaviest, which flights risk being cancelled, which arrivals risk being late,
-which conditions go together with problems, which routes behave alike, and what the airport should change.
+which conditions go together with problems, which types of days the airport has, and what the airport should change.
 
 ## Start here
 
@@ -70,7 +70,7 @@ The teacher's `train.csv` and `test.csv` are not used.
 | `data/external` | Holidays and weather |
 | `data/processed` | Cleaned data and features |
 | `docs` | Decisions and data dictionary (the project plan is not public: ask Alaa) |
-| `notebooks` | The seven notebooks |
+| `notebooks` | The nine notebooks |
 | `src` | Shared functions |
 | `outputs` | `figures`, `tables`, `models` |
 | `report` | Final report |
@@ -81,7 +81,9 @@ The teacher's `train.csv` and `test.csv` are not used.
 |---|---|---|
 | `01a_data_quality` | Alaa | Load and describe data.csv, quality checks, missing values |
 | `01b_xml_exploration` | Lydia | XML files, exploration of the traffic |
-| `02_data_preparation` | Alaa, Lydia, Amanda | Cleaning, labels, features, split |
+| `02a_cleaning` | Alaa | Data selection, cleaning, cleaning log |
+| `02b_labels_and_features` | Lydia | Outcome, late label, features |
+| `02c_split_and_pipeline` | Amanda | Split by date, preprocessing pipeline, leakage checks |
 | `03_rules_and_day_types` | Alaa, Lydia | Association rules (Alaa) and types of days (Lydia) |
 | `04_cancellation_model` | Amanda | Baselines, models, tuning, explanation |
 | `05_late_arrival_model` | Lydia | Baselines, models, tuning, errors |
@@ -91,12 +93,14 @@ The teacher's `train.csv` and `test.csv` are not used.
 
 | Branch | Owner | Notebooks |
 |---|---|---|
-| `alaa` | Alaa | `01a`, shared `02` and `03` |
-| `lydia` | Lydia | `01b`, `05`, shared `02` and `03` |
-| `amanda` | Amanda | `04`, `06`, shared `02` |
+| `alaa` | Alaa | `01a`, `02a`, shared `03` |
+| `lydia` | Lydia | `01b`, `02b`, `05`, shared `03` |
+| `amanda` | Amanda | `02c`, `04`, `06` |
 | `main` | Everyone | Finished work only, never a direct commit |
 
-`02_data_preparation` and `03_rules_and_day_types` have several owners: agree on who edits them before you open them.
+`03_rules_and_day_types` has two owners: agree on who edits it before you open it.
+
+Run `02a`, `02b` and `02c` in this order: each one reads the file that the previous one saved in `data/processed`.
 
 ## Reproducibility
 
