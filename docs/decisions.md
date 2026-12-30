@@ -15,6 +15,7 @@ Record every later change in the log at the end of this file.
 | Late arrival | A completed arrival that lands **30 minutes or more** after its usual time, for flights usually landing before 22h. |
 | Usual time | Median time of the same flight on the same weekday, within 35 days, from at least 3 other flights. As a model input, use the previous 35 days only. |
 | Bad days | Days with more than 30% SCT, **calculated after cleaning** (45 expected; the raw file gives 44). They are left out of rates and models. |
+| Terminal | In cleaning, `0`, every letter and `.` become one value, `unassigned`. `1`, `2`, `3` and `4` do not change. |
 | Never a model input | Recorded operation time, status code, terminal, the return flight's status, `days_diff`. |
 | Main score | Average precision (area under the precision-recall curve). Accuracy is only shown for information. |
 
@@ -45,3 +46,5 @@ The test set is used once, on 8 January 2027, and never before. Quality checks a
 | 30 Dec 2026 | 2024 is allowed: one split only, the 2021 to 2023 version is removed | Answer to our question | Teacher |
 | 30 Dec 2026 | Bad days are calculated after cleaning: 45 instead of 44 | Two TEST rows hide 11 September 2024 (29.8% before, 30.04% after) | Alaa |
 | 30 Dec 2026 | Types of days replace route groups in notebook 03 | Route groups only separated domestic, Algerian and foreign flights | Team (project plan) |
+| 30 Dec 2026 | Terminal `0`, letters and `.` become `unassigned` | 1,741 rows; meaning not documented, and 54% of terminal 0 is cancelled | Alaa |
+| 30 Dec 2026 | Notebook 02 is split into 02a (Alaa), 02b (Lydia) and 02c (Amanda) | One owner per notebook | Alaa |
