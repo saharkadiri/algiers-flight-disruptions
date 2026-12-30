@@ -103,9 +103,48 @@ def bad_days(df, limit=30):
     return share[share["share_percent"] > limit]
 
 
+def days_near_gap(days, missing, max_days=2):
+    """True for each day that is at most max_days away from a day without flights."""
+    days = pd.Series(pd.to_datetime(list(days)), index=list(days))
+    return days.apply(lambda day: (missing["origindate"] - day).abs().dt.days.min() <= max_days)
+
+
+def other_airport(df):
+    """The airport that is not Algiers: the destination of a departure, the origin of an arrival."""
+    is_departure = df["departureorarrival"] == "Departure"
+    return df["arrivalairport"].where(is_departure, df["departureairport"]).rename("other airport")
+
+
+def flight_digits(df):
+    """Flight number without letters and without leading zeros: 0123A becomes 123."""
+    return df["flightnumber"].str.replace(r"[^0-9]", "", regex=True).str.lstrip("0").rename("digits")
+
+
+def hidden_duplicates(df):
+    """Rows that share airline, digits, direction, other airport and origindate with another row.
+
+    group is the number of the group. minutes_since_previous is the time since the previous
+    row of the same group (empty for the first row).
+    """
+    keys = [df["airline"], flight_digits(df), df["departureorarrival"], other_airport(df), df["origindate"]]
+    table = pd.concat(keys + [df["operation_dt"]], axis=1).sort_values("operation_dt")
+    names = [key.name for key in keys]
+    table = table[table.duplicated(names, keep=False)]
+    groups = table.groupby(names)
+    return pd.DataFrame(
+        {
+            "group": groups.ngroup(),
+            "minutes_since_previous": groups["operation_dt"].diff().dt.total_seconds() / 60,
+        }
+    )
+
+
 def compare(expected, found):
     """Table expected / found / same?"""
-    table = pd.DataFrame({"expected": pd.Series(expected), "found": pd.Series(found)})
+    # dtype=object keeps whole numbers whole next to a decimal such as 63.7.
+    table = pd.DataFrame(
+        {"expected": pd.Series(expected, dtype=object), "found": pd.Series(found, dtype=object)}
+    )
     table["same?"] = (table["expected"] == table["found"]).map({True: "yes", False: "NO"})
     return table
 
