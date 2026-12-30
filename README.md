@@ -9,15 +9,15 @@ which conditions go together with problems, which types of days the airport has,
 ## Start here
 
 1. Read [AGENTS.md](AGENTS.md) (rules) and [docs/decisions.md](docs/decisions.md) (shared definitions).
-2. Clone the repository, then switch to your own branch (to push, you must be invited as a collaborator):
+2. Clone the repository, then create a branch for your task (to push, you must be invited as a collaborator):
 
    ```
    git clone https://github.com/saharkadiri/algiers-flight-disruptions.git
    cd algiers-flight-disruptions
-   git switch alaa
+   git switch -c type/short-description
    ```
 
-   Replace `alaa` with `lydia` or `amanda`.
+   Replace `type/short-description` with the name of your task, for example `data/cleaning` (see [Branches](#branches)).
 3. Install the packages, from the project root (Windows PowerShell):
 
    ```
@@ -91,13 +91,45 @@ The teacher's `train.csv` and `test.csv` are not used.
 
 ## Branches
 
-| Branch | Owner | Notebooks |
-|---|---|---|
-| `alaa` | Alaa | `01a`, `02a`, shared `03` |
-| `lydia` | Lydia | `01b`, `02b`, `05`, shared `03` |
-| `amanda` | Amanda | `02c`, `04`, `06` |
-| `main` | Everyone | Finished work only, never a direct commit |
+One branch per task, not per person. `main` holds finished work only: never commit to it directly.
 
+Name the branch `type/short-description`:
+
+| Type | Use it for | Example |
+|---|---|---|
+| `data` | Quality checks, cleaning, features, split | `data/cleaning` |
+| `analysis` | Exploration, rules, types of days | `analysis/day-types` |
+| `model` | Models and evaluation | `model/late-arrivals` |
+| `docs` | Documents and report | `docs/branch-rules` |
+| `fix` | Corrections | `fix/late-label` |
+
+1. Start from an updated `main`:
+
+   ```
+   git switch main
+   git pull
+   git switch -c type/short-description
+   ```
+
+2. Commit your work, then push the branch:
+
+   ```
+   git push -u origin type/short-description
+   ```
+
+3. Open a pull request to `main` on GitHub.
+4. After the merge, delete the branch on GitHub and on your computer:
+
+   ```
+   git switch main
+   git pull
+   git branch -d type/short-description
+   git push origin --delete type/short-description
+   ```
+
+   Skip the last command if the branch was already deleted on GitHub.
+
+Edit only the notebooks you own: owners are listed in [Notebooks](#notebooks).
 `03_rules_and_day_types` has two owners: agree on who edits it before you open it.
 
 Run `02a`, `02b` and `02c` in this order: each one reads the file that the previous one saved in `data/processed`.
