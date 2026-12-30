@@ -1,0 +1,8 @@
+step,rows_before,rows_after,reason
+Load data.csv,157718,157718,"All rows and columns, read as text"
+Correct wrong dates,157718,157718,"3 rows with dates more than 2 days apart: time kept, date of origindate used"
+Remove fake rows,157718,157440,airport TEST: 81; ALG to ALG: 39; placeholder flight number: 158
+"Add flight_digits, flight_suffix, other_airport",157440,157440,Rhoude to RHOUD: 4 rows; DAE to UNKNOWN: 34 rows
+Merge duplicates,157440,157329,Same flight 30 minutes or less after the previous row: most final status kept
+Add terminal_clean,157329,157329,"0, letters and . become unassigned: 1656 rows"
+Add is_bad_day,157329,157329,"More than 30% SCT, calculated after cleaning: 45 days, 9412 rows, flagged and not removed"
