@@ -17,7 +17,8 @@ These rules apply to everyone who works here, people and AI assistants.
 7. **Use a fixed random seed:** `SEED = 42`, passed to every function that uses randomness.
 8. **Use relative paths only.** Paths in these documents start at the project root; in a notebook, begin with `ROOT = Path("..")`.
    No path such as `C:\Users\...`.
-9. **Work only on your own branch:** `alaa`, `lydia` or `amanda`.
+9. **One branch per task**, created from an updated `main` and named `type/short-description`.
+   Types: `data`, `analysis`, `model`, `docs`, `fix`. Delete it after the merge.
 10. **Never commit directly to `main`.**
 11. **Never edit a teammate's notebook.** Owners are listed in [README.md](README.md).
 12. **Clear nothing in `data/raw`:** no deleting, emptying or overwriting, including `xml.zip` and the unzipped `xml` folder.
