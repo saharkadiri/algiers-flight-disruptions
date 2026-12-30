@@ -1,10 +1,13 @@
 # Original delivery from the teacher (large, local only)
 /dataset/
 
-# Data: data.csv and xml.zip are in git, the rest is not
-data/raw/xml/
-data/raw/*.json
+# Data: not public, so never in git. Only the two descriptions are kept.
+data/raw/*
+!data/raw/DataReadme.md
+!data/raw/CodeContextDescription.md
 data/processed/*
+# Contains full rows of data.csv
+outputs/tables/suspicious_rows.csv
 outputs/models/*
 train.csv
 test.csv

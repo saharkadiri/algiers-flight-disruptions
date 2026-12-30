@@ -9,7 +9,7 @@ which conditions go together with problems, which routes behave alike, and what 
 ## Start here
 
 1. Read [AGENTS.md](AGENTS.md) (rules) and [docs/decisions.md](docs/decisions.md) (shared definitions).
-2. Clone the repository (it is private: you must be invited first), then switch to your own branch:
+2. Clone the repository, then switch to your own branch (to push, you must be invited as a collaborator):
 
    ```
    git clone https://github.com/saharkadiri/airport-flights.git
@@ -26,30 +26,40 @@ which conditions go together with problems, which routes behave alike, and what 
    python -m pip install -r requirements.txt
    ```
 
-4. Unzip the XML files into `data/raw/xml`:
+4. Get the data: it is **not public** and not in this repository. Team members download `data.csv` and `xml.zip`
+   from our shared drive (ask Alaa for access) and put them here:
+
+   - `data/raw/csv/data.csv` (create the folder `csv`)
+   - `data/raw/xml.zip`
+
+5. Unzip the XML files into `data/raw/xml`:
 
    ```
    Expand-Archive data/raw/xml.zip -DestinationPath data/raw/xml
    ```
 
    The folder must then contain 5,856 XML files.
-5. Start Jupyter with `jupyter lab`.
-6. Run the notebooks in order, 01a to 06. Do not run 06 before 8 January 2027.
+6. Start Jupyter with `jupyter lab`.
+7. Run the notebooks in order, 01a to 06. Do not run 06 before 8 January 2027.
 
 ## Data
 
-Source: flight files supplied by the teacher. `data/raw` is read-only and must contain:
+Source: flight files supplied by the teacher. **The data is not public: never commit it or share it outside the team.**
+Team members get it from our shared drive. Without it, the notebooks cannot be run.
+
+`data/raw` is read-only and must contain:
 
 | Path | Content | In git |
 |---|---|---|
-| `data/raw/csv/data.csv` | Main file: 157,718 rows, 9 columns | Yes |
-| `data/raw/xml.zip` | The 5,856 XML files, zipped | Yes |
+| `data/raw/csv/data.csv` | Main file: 157,718 rows, 9 columns | No, shared drive |
+| `data/raw/xml.zip` | The 5,856 XML files, zipped | No, shared drive |
 | `data/raw/xml/` | The same files, unzipped | No, unzip `xml.zip` |
 | `data/raw/DataReadme.md` | Description of the fields | Yes |
 | `data/raw/CodeContextDescription.md` | Description of the status codes | Yes |
 
 They come from `dataset/`, the original delivery, which is not in git.
 `data/processed` and `outputs/models` are not in git either: run the notebooks to rebuild them.
+The same goes for `outputs/tables/suspicious_rows.csv`, which contains full rows of the data.
 The teacher's `train.csv` and `test.csv` are not used.
 
 ## Folders
