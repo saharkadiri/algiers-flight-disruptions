@@ -1,4 +1,4 @@
-# Algiers Airport Flights
+# Flight Disruptions at Algiers Airport: Patterns, Cancellations and Late Arrivals
 
 Data mining project on flights at Algiers airport (ALG), December 2021 to December 2024.
 Team: Alaa, Lydia, Amanda. Dates: 30 December 2026 to 10 January 2027.
@@ -12,8 +12,8 @@ which conditions go together with problems, which routes behave alike, and what 
 2. Clone the repository, then switch to your own branch (to push, you must be invited as a collaborator):
 
    ```
-   git clone https://github.com/saharkadiri/airport-flights.git
-   cd airport-flights
+   git clone https://github.com/saharkadiri/algiers-flight-disruptions.git
+   cd algiers-flight-disruptions
    git switch alaa
    ```
 
